@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
 <body class="is-loading">
@@ -29,7 +29,7 @@
   <nav>
     <a class="nav-link" href="#ablauf">Ablauf</a>
     <a class="nav-link" href="#ausprobieren">Ausprobieren</a>
-    <a class="pill pill-y" href="#kontakt">Gespräch vereinbaren</a>
+    <a class="pill pill-y" href="#anfrage">Gespräch vereinbaren</a>
   </nav>
 </header>
 
@@ -46,7 +46,7 @@
     </h1>
     <p class="lead reveal">Wohnnetto begleitet Ihre Käufer nach dem Notartermin bis zur fertigen Anlage V. Eine unabhängige Steuerkanzlei prüft sie, und der Käufer bekommt die Zahlen für seinen Freibetrag.</p>
     <div class="cta-row reveal">
-      <a class="pill pill-y pill-lg" href="#kontakt">Gespräch vereinbaren</a>
+      <a class="pill pill-y pill-lg" href="#anfrage">Gespräch vereinbaren</a>
       <a class="pill pill-line pill-lg" href="#ausprobieren">Portal ansehen</a>
     </div>
     <p class="marken reveal"><span>Von einer Steuerkanzlei geprüft</span><span>Freie Wahl des Steuerberaters</span><span>Daten in Frankfurt am Main</span></p>
@@ -167,8 +167,21 @@
         <a class="a-mail" href="mailto:fm@mack-steuerberater.de?subject=Wohnnetto%20Pilotprogramm">fm@mack-steuerberater.de</a>
       </div>
     </div>
+    <form class="anfrage reveal" id="anfrage" novalidate aria-labelledby="anfrage-titel">
+      <p class="f-titel" id="anfrage-titel">Termin anfragen</p>
+      <p class="f-text">Hinterlassen Sie Ihre Daten, Florian Mack meldet sich bei Ihnen.</p>
+      <div class="f-grid">
+        <label class="f-feld"><span>Name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <label class="f-feld"><span>Unternehmen</span><input name="firma" autocomplete="organization" maxlength="200"></label>
+        <label class="f-feld"><span>E-Mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200"></label>
+        <label class="f-feld"><span>Telefon <i>freiwillig</i></span><input name="telefon" type="tel" autocomplete="tel" maxlength="60"></label>
+      </div>
+      <label class="f-feld"><span>Worum geht es? <i>freiwillig</i></span><textarea name="nachricht" rows="3" maxlength="3000" placeholder="Zum Beispiel, wie viele Wohnungen Sie im Jahr verkaufen"></textarea></label>
+      <div class="f-falle" aria-hidden="true"><label>Bitte leer lassen <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="f-hinweis">Wir nutzen Ihre Angaben nur, um uns bei Ihnen zu melden. Mehr dazu in den <a href="datenschutz.html#anfrage">Datenschutzhinweisen</a>.</p>
+      <div class="f-aktion"><button class="pill pill-y pill-lg" type="submit">Anfrage senden</button><span class="f-status" role="status" aria-live="polite"></span></div>
+    </form>
     <div class="cta-row center reveal">
-      <a class="pill pill-y pill-lg" href="mailto:fm@mack-steuerberater.de?subject=Wohnnetto%20Pilotprogramm">Gespräch vereinbaren</a>
       <a class="pill pill-line pill-lg" href="#ausprobieren">Portal ansehen</a>
     </div>
   </section>
@@ -210,6 +223,7 @@
 
 <script src="assets/vendor/lenis.min.js"></script>
 <script type="module" src="assets/main.js?v=3"></script>
+<script src="assets/anfrage.js?v=1" defer></script>
 <noscript><style>.reveal,.ln>span{opacity:1!important;transform:none!important}.loader{display:none}</style></noscript>
 </body>
 </html>
